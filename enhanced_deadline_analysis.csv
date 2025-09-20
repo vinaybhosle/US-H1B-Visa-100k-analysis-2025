@@ -1,0 +1,7 @@
+Risk_Category,Count,Financial_Risk_USD,Action_Required,Risk_Level,Timeline
+Safe in US,450000,0,Stay in US,Low,Immediate
+High Risk Outside US,50000,5000000000,Cannot Return,High,Blocked
+Critical - Racing Back,20000,2000000000,Return by Sept 21,Critical,Hours Remaining
+Future Applicants,85000,8500000000,Pay New Fee,High,2026 Applications
+Renewal Queue,120000,12000000000,Pay New Fee,High,2026 Renewals
+Corporate Transfers,25000,2500000000,Expedited Processing,Moderate,Q4 2025

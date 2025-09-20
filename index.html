@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H1B Visa Impact Dashboard: Professional Policy Analysis</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="dashboard-header">
+        <div class="container">
+            <h1>H1B Visa Impact Dashboard: Policy Analysis</h1>
+            <p class="dashboard-subtitle">Comprehensive Policy Impact Analysis</p>
+            <div class="key-stats">
+                <div class="stat-card">
+                    <div class="stat-number">725,000</div>
+                    <div class="stat-label">Total H1B Holders Affected</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">2,111%</div>
+                    <div class="stat-label">Fee Increase</div>
+                </div>
+                <div class="stat-card priority">
+                    <div class="stat-number">Sep 21, 2025</div>
+                    <div class="stat-label">Policy Effective Date</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">$30.1B</div>
+                    <div class="stat-label">Total Financial Impact</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="dashboard-nav">
+        <div class="container">
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-tab="overview">Overview</button>
+                <button class="nav-tab" data-tab="indian-vs-others">Indian vs Others</button>
+                <button class="nav-tab" data-tab="companies">Top Companies</button>
+                <button class="nav-tab" data-tab="sectors">Sectors</button>
+                <button class="nav-tab" data-tab="applications">Applications</button>
+                <button class="nav-tab" data-tab="deadline">Sept 21 Impact</button>
+                <button class="nav-tab" data-tab="international">International</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard Content -->
+    <main class="dashboard-main">
+        <div class="container">
+            <!-- Overview Tab -->
+            <div class="tab-content active" id="overview">
+                <div class="section-header">
+                    <h2>Policy Overview and Timeline</h2>
+                    <p>Analysis of the new H1B visa fee structure raising fees from $4,500 to $100,000, affecting hundreds of thousands of workers worldwide.</p>
+                </div>
+                
+                <div class="cards-grid">
+                    <div class="card timeline-card">
+                        <div class="card__body">
+                            <h3>Policy Implementation Timeline</h3>
+                            <div class="timeline">
+                                <div class="timeline-item completed">
+                                    <div class="timeline-date">Sep 19, 2025</div>
+                                    <div class="timeline-content">
+                                        <strong>Presidential Proclamation Signed</strong>
+                                        <p>Policy Implementation Announced</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item active">
+                                    <div class="timeline-date">Sep 21, 2025</div>
+                                    <div class="timeline-content">
+                                        <strong>Policy Effective Date</strong>
+                                        <p>Fee Structure Implementation (12:01 AM EDT)</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item pending">
+                                    <div class="timeline-date">Sep 21, 2026</div>
+                                    <div class="timeline-content">
+                                        <strong>Policy Review Date</strong>
+                                        <p>Assessment and Extension Decision</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Fee Structure Changes</h3>
+                            <div class="fee-comparison">
+                                <div class="fee-item">
+                                    <span class="fee-label">Current Fee</span>
+                                    <span class="fee-value old">$4,500</span>
+                                </div>
+                                <div class="fee-arrow">→</div>
+                                <div class="fee-item">
+                                    <span class="fee-label">New Fee</span>
+                                    <span class="fee-value new">$100,000</span>
+                                </div>
+                            </div>
+                            <div class="fee-increase">
+                                <span class="status status--error">2,111% Increase</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Key Impact Metrics</h3>
+                            <div class="key-metrics">
+                                <div class="metric-item">
+                                    <span class="metric-label">Indian Nationals Affected</span>
+                                    <span class="metric-value">71.9%</span>
+                                </div>
+                                <div class="metric-item">
+                                    <span class="metric-label">Technology Sector Impact</span>
+                                    <span class="metric-value">65%</span>
+                                </div>
+                                <div class="metric-item">
+                                    <span class="metric-label">Total Applications Affected</span>
+                                    <span class="metric-value">380,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Indian vs Others Tab -->
+            <div class="tab-content" id="indian-vs-others">
+                <div class="section-header">
+                    <h2>Impact Analysis: Indian vs Other Nationalities</h2>
+                    <p>Detailed analysis showing the proportional impact on Indian H1B holders compared to all other nationalities combined.</p>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Nationality Distribution</h3>
+                            <div class="chart-container" style="position: relative; height: 400px;">
+                                <canvas id="indianVsOthersChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Impact Assessment Summary</h3>
+                            <div class="impact-stats">
+                                <div class="impact-item significant">
+                                    <div class="impact-category">
+                                        <span class="category-name">Indian Nationals</span>
+                                        <span class="category-details">Students and professionals combined</span>
+                                    </div>
+                                    <div class="impact-numbers">
+                                        <span class="impact-count">205,000</span>
+                                        <span class="impact-percentage">71.9%</span>
+                                        <span class="status status--error">High Priority Impact</span>
+                                    </div>
+                                </div>
+                                <div class="impact-item moderate">
+                                    <div class="impact-category">
+                                        <span class="category-name">Other Nationalities</span>
+                                        <span class="category-details">All non-Indian nationalities combined</span>
+                                    </div>
+                                    <div class="impact-numbers">
+                                        <span class="impact-count">80,000</span>
+                                        <span class="impact-percentage">28.1%</span>
+                                        <span class="status status--warning">Significant Impact</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="financial-impact">
+                                <h4>Financial Impact Assessment</h4>
+                                <div class="financial-stats">
+                                    <div class="financial-item">
+                                        <span class="financial-label">Indian Nationals:</span>
+                                        <span class="financial-value">$20.5B</span>
+                                    </div>
+                                    <div class="financial-item">
+                                        <span class="financial-label">Other Nationalities:</span>
+                                        <span class="financial-value">$8.0B</span>
+                                    </div>
+                                    <div class="financial-item total">
+                                        <span class="financial-label">Total Impact:</span>
+                                        <span class="financial-value">$28.5B</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Companies Tab -->
+            <div class="tab-content" id="companies">
+                <div class="section-header">
+                    <h2>Top 10 Companies Most Affected</h2>
+                    <p>Technology and consulting companies facing substantial additional costs under the new fee structure.</p>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Company Impact Overview</h3>
+                            <div class="chart-container" style="position: relative; height: 400px;">
+                                <canvas id="companiesChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="companies-table">
+                    <table class="impact-table">
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>H1B Count</th>
+                                <th>Financial Impact</th>
+                                <th>Sector</th>
+                                <th>Impact Level</th>
+                            </tr>
+                        </thead>
+                        <tbody id="companies-table-body">
+                            <!-- Table data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Sectors Tab -->
+            <div class="tab-content" id="sectors">
+                <div class="section-header">
+                    <h2>Sector-wise Impact Analysis</h2>
+                    <p>Technology and IT services sectors face the most substantial impact from policy changes.</p>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Worker Distribution by Sector</h3>
+                            <div class="chart-container" style="position: relative; height: 400px;">
+                                <canvas id="sectorChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Financial Impact by Sector</h3>
+                            <div class="chart-container" style="position: relative; height: 400px;">
+                                <canvas id="sectorFinancialChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sector-details">
+                    <div class="cards-grid">
+                        <div class="card">
+                            <div class="card__body">
+                                <h4>Technology Sector</h4>
+                                <div class="sector-stats">
+                                    <span class="sector-percentage">65%</span>
+                                    <span class="sector-workers">195,000 workers</span>
+                                    <span class="status status--error">High Priority Impact</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__body">
+                                <h4>IT Services</h4>
+                                <div class="sector-stats">
+                                    <span class="sector-percentage">20%</span>
+                                    <span class="sector-workers">60,000 workers</span>
+                                    <span class="status status--error">Significant Impact</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__body">
+                                <h4>Consulting</h4>
+                                <div class="sector-stats">
+                                    <span class="sector-percentage">5.5%</span>
+                                    <span class="sector-workers">16,500 workers</span>
+                                    <span class="status status--warning">Significant Impact</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Applications Tab -->
+            <div class="tab-content" id="applications">
+                <div class="section-header">
+                    <h2>Application Types and Financial Impact</h2>
+                    <p>All application categories face substantial fee increases across all processing types.</p>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Application Volume by Type</h3>
+                            <div class="chart-container" style="position: relative; height: 400px;">
+                                <canvas id="applicationsChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Financial Impact by Application Type</h3>
+                            <div class="chart-container" style="position: relative; height: 400px;">
+                                <canvas id="applicationsFinancialChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="application-details">
+                    <div class="cards-grid">
+                        <div class="card">
+                            <div class="card__body">
+                                <h4>New Applications</h4>
+                                <div class="app-stats">
+                                    <span class="app-count">85,000</span>
+                                    <span class="app-impact">$8.5B Impact</span>
+                                    <span class="status status--error">High Priority</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__body">
+                                <h4>Renewals</h4>
+                                <div class="app-stats">
+                                    <span class="app-count">120,000</span>
+                                    <span class="app-impact">$12B Impact</span>
+                                    <span class="status status--error">High Priority</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__body">
+                                <h4>Extensions</h4>
+                                <div class="app-stats">
+                                    <span class="app-count">80,000</span>
+                                    <span class="app-impact">$8B Impact</span>
+                                    <span class="status status--error">High Priority</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- September 21 Deadline Tab -->
+            <div class="tab-content" id="deadline">
+                <div class="section-header">
+                    <h2>September 21 Policy Impact Analysis</h2>
+                    <p>Assessment of immediate policy impact and entry restrictions affecting H1B holders.</p>
+                </div>
+
+                <div class="deadline-alert">
+                    <div class="alert-content">
+                        <strong>Policy Effective Date:</strong> H1B holders outside the US must enter before September 21, 2025, 12:01 AM EDT or face entry restrictions
+                    </div>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Risk Assessment by Category</h3>
+                            <div class="chart-container" style="position: relative; height: 400px;">
+                                <canvas id="deadlineChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Financial Risk Assessment</h3>
+                            <div class="chart-container" style="position: relative; height: 400px;">
+                                <canvas id="riskFinancialChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="deadline-breakdown">
+                    <div class="cards-grid">
+                        <div class="card safe">
+                            <div class="card__body">
+                                <h4>Currently in US</h4>
+                                <span class="deadline-number">450,000</span>
+                                <span class="status status--success">Low Risk</span>
+                            </div>
+                        </div>
+                        <div class="card priority">
+                            <div class="card__body">
+                                <h4>Outside US</h4>
+                                <span class="deadline-number">50,000</span>
+                                <span class="status status--error">High Priority</span>
+                            </div>
+                        </div>
+                        <div class="card urgent">
+                            <div class="card__body">
+                                <h4>Return by Deadline</h4>
+                                <span class="deadline-number">20,000</span>
+                                <span class="status status--error">Immediate Action Required</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- International Tab -->
+            <div class="tab-content" id="international">
+                <div class="section-header">
+                    <h2>International Comparison</h2>
+                    <p>Comparison of H1B policy impacts with other countries' skilled worker programs.</p>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Global Visa Fee Comparison</h3>
+                            <div class="chart-container" style="position: relative; height: 400px;">
+                                <canvas id="internationalChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Policy Impact Summary</h3>
+                            <div class="international-summary">
+                                <div class="summary-item">
+                                    <span class="country-name">United States</span>
+                                    <span class="fee-amount">$100,000</span>
+                                    <span class="status status--error">Highest Globally</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="country-name">Canada</span>
+                                    <span class="fee-amount">$1,540</span>
+                                    <span class="status status--success">Competitive</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="country-name">Australia</span>
+                                    <span class="fee-amount">$2,770</span>
+                                    <span class="status status--success">Competitive</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="country-name">United Kingdom</span>
+                                    <span class="fee-amount">$1,220</span>
+                                    <span class="status status--success">Competitive</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
